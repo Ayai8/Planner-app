@@ -30,9 +30,7 @@ LifeHub is a Flutter-based personal productivity application designed to help us
 - Cloud Firestore
 - Firebase Authentication
 
-## Screenshots
 
-(Add screenshots here)
 
 ## Future Improvements
 
