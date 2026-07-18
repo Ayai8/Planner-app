@@ -27,7 +27,7 @@ class HealthStatsGrid extends StatelessWidget {
       // Controls the height of each grid card
       // Increase number = shorter cards
       // Decrease number = taller cards
-      childAspectRatio: 1.4,
+      childAspectRatio: 1.2,
 
 
       // Needed because this GridView is inside SingleChildScrollView
