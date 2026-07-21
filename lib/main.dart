@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
 
 
       routes: {
-
+        "/home": (context) => const Dashboard(),
 
         "/auth": (context) => const AuthPage(),
 

@@ -54,11 +54,7 @@ class SettingsGrid extends StatelessWidget {
         rightText: "English",
       ),
       Divider(height: 1),
-      SettingRow(
-        icon: Icons.menu_book,
-        iconColor: Colors.purple,
-        label: "Export data",
-      ),
+      
     ],
   ),
 );

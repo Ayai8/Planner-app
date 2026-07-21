@@ -4,7 +4,7 @@ import 'package:planner_app/widgets/auth/auth_botton.dart';
 import 'package:planner_app/widgets/auth/authdriver.dart';
 import 'package:planner_app/widgets/auth/authtabs.dart';
 import 'package:planner_app/widgets/auth/passwordfield.dart';
-
+import 'package:planner_app/views/home.dart';
 import '../../widgets/auth/auth_header.dart';
 import '../../widgets/auth/auth_field.dart';
 import '../../widgets/auth/social_button.dart';
@@ -37,14 +37,59 @@ class _AuthPageState extends State<AuthPage> {
   final confirmPasswordController = TextEditingController();
 
 
+void submit() {
 
-  void submit(){
+  // Basic validation
 
-    // Firebase Auth later
+  if (emailController.text.trim().isEmpty ||
+      passwordController.text.trim().isEmpty) {
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Please fill in all required fields."),
+      ),
+    );
+
+    return;
+  }
+
+  if (!isSignIn) {
+
+    if (nameController.text.trim().isEmpty ||
+        confirmPasswordController.text.trim().isEmpty) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please complete all fields."),
+        ),
+      );
+
+      return;
+    }
+
+    if (passwordController.text !=
+        confirmPasswordController.text) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Passwords do not match."),
+        ),
+      );
+
+      return;
+    }
 
   }
 
+  // TODO: Firebase Authentication later
 
+ Navigator.pushReplacementNamed(
+  context,
+  "/home",
+
+  );
+
+}
 
   @override
   void dispose(){
