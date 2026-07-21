@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:planner_app/screens/planner/planner_edit_page.dart';
 import 'package:planner_app/widgets/planner/planner/planner_chipwidget.dart';
-
 
 class TaskCard extends StatelessWidget {
   final String time;
@@ -24,95 +24,116 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-  children: [
-    // Time Column
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        const Text(
-          "Time",
-          style: TextStyle(
-            fontSize: 16,
-            color: Colors.grey,
-            fontWeight: FontWeight.w600,
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const PlannerEditPage(),
           ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
         ),
-        const SizedBox(height: 20),////////////////
-        Text(
-          time,
-          style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    ),
-
-    const SizedBox(width: 25),/////////
-
-    // Colored Line
-    Container(
-      width: 5,
-      height: 55,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(10),
-      ),
-    ),
-
-    const SizedBox(width: 20),////////
-
-    Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 20,
+        child: Row(
+          children: [
+            // Time
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                const Text(
+                  "Time",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  time,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              ChipWidget(
-                text: category,
+
+            const SizedBox(width: 25),
+
+            // Colored line
+            Container(
+              width: 5,
+              height: 55,
+              decoration: BoxDecoration(
                 color: color,
+                borderRadius: BorderRadius.circular(10),
               ),
-              const SizedBox(width: 8),
-              ChipWidget(
-                text: priority,
-                color: Colors.grey,
+            ),
+
+            const SizedBox(width: 20),
+
+            // Task information
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      decoration:
+                          done ? TextDecoration.lineThrough : TextDecoration.none,
+                      color: done ? Colors.grey : Colors.black,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Row(
+                    children: [
+                      ChipWidget(
+                        text: category,
+                        color: color,
+                      ),
+                      const SizedBox(width: 8),
+                      ChipWidget(
+                        text: priority,
+                        color: Colors.grey,
+                      ),
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
-        ],
+            ),
+
+            // Status icons
+            Column(
+              children: [
+                if (done)
+                  const Icon(
+                    Icons.check_circle,
+                    color: Colors.green,
+                  ),
+
+                if (recurring)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 6),
+                    child: Icon(Icons.repeat),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
-    ),
-
-    Column(
-      children: [
-        if (done)
-          const Icon(
-            Icons.check_circle,
-            color: Colors.green,
-          ),
-
-        if (recurring)
-          const Icon(Icons.repeat),
-      ],
-    ),
-  ],
-)
     );
   }
 }

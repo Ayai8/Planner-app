@@ -4,6 +4,7 @@ import 'package:planner_app/widgets/footer.dart';
 import 'package:planner_app/widgets/planner/planner/planner_category.dart';
 import 'package:planner_app/widgets/planner/planner/planner_dateselector.dart';
 import 'package:planner_app/widgets/planner/planner/planner_header.dart';
+import 'package:planner_app/widgets/planner/planner/planner_navigation.dart';
 import 'package:planner_app/widgets/planner/planner/planner_taskcard.dart';
 
 // <-- CHANGED: StatelessWidget -> StatefulWidget
@@ -44,6 +45,9 @@ class _PlannerPageState extends State<PlannerPage> {
                     const SizedBox(height: 20),
 
                     CategorySelector(),
+                    const SizedBox(height: 20),
+
+const PlannerNavigation(),
 
                     const SizedBox(height: 25),
 
