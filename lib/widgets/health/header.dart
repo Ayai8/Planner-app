@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class HealthHeader extends StatelessWidget {
-  const HealthHeader({super.key});
+  final VoidCallback? onAddTap;
+
+  const HealthHeader({
+    super.key,
+    this.onAddTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,20 +48,23 @@ class HealthHeader extends StatelessWidget {
 
 
         // Add button
-        Container(
-          width: 42,
-          height: 42,
+        GestureDetector(
+          onTap: onAddTap,
+          child: Container(
+            width: 42,
+            height: 42,
 
-          decoration: BoxDecoration(
-            color: Colors.green.withOpacity(.15),
-            borderRadius: BorderRadius.circular(14),
-          ),
+            decoration: BoxDecoration(
+              color: Colors.green.withOpacity(.15),
+              borderRadius: BorderRadius.circular(14),
+            ),
 
 
-          child: const Icon(
-            Icons.add,
-            size: 20,
-            color: Colors.green,
+            child: const Icon(
+              Icons.add,
+              size: 20,
+              color: Colors.green,
+            ),
           ),
         ),
 

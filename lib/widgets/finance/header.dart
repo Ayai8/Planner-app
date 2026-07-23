@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
 class FinanceHeader extends StatelessWidget {
-  const FinanceHeader({super.key});
+  final VoidCallback? onAddTransaction;
+  final VoidCallback? onManageBalances;
+
+  const FinanceHeader({
+    super.key,
+    this.onAddTransaction,
+    this.onManageBalances,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,24 +40,72 @@ class FinanceHeader extends StatelessWidget {
           ],
         ),
 
-        // Right side button
-        Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 10,
+        // Right side action buttons
+        Row(
+          children: [
+            // Method Balances button
+            GestureDetector(
+              onTap: onManageBalances,
+              child: Container(
+                height: 42,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 8,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: const [
+                    Icon(
+                      Icons.account_balance_wallet,
+                      size: 18,
+                      color: Colors.purple,
+                    ),
+                    SizedBox(width: 4),
+                    Text(
+                      "Balances",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-          child: const Icon(
-            Icons.more_horiz,
-            size: 22,
-          ),
+            ),
+
+            const SizedBox(width: 8),
+
+            // Add Transaction (+) button
+            GestureDetector(
+              onTap: onAddTransaction,
+              child: Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: Colors.green,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 8,
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.add,
+                  color: Colors.white,
+                  size: 22,
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );

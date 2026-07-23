@@ -104,36 +104,27 @@ class Header extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 10,
-              ),
-            ],
           ),
           child: const Icon(Icons.notifications_none),
         ),
 
         const SizedBox(width: 12),
 
-        Container(
-          width: 42,
-          height: 42,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(
-              colors: [
-                Color(0xff22C55E),
-                Color(0xff16A34A),
-              ],
+        GestureDetector(
+          onTap: () {
+            Navigator.pushReplacementNamed(context, '/auth');
+          },
+          child: Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: Colors.red.shade50,
+              borderRadius: BorderRadius.circular(14),
             ),
-          ),
-          alignment: Alignment.center,
-          child: const Text(
-            "A",
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
+            child: const Icon(
+              Icons.logout_rounded,
+              color: Colors.red,
+              size: 20,
             ),
           ),
         )

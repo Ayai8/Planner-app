@@ -22,29 +22,26 @@ class _ProfileViewState extends State<ProfileView> {
       body: Stack(
         children: [
           SafeArea(
-            child: Padding(
-              // Extra bottom padding so the BottomNav doesn't cover the content
+            child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 120),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: const [
-                    ProfileHeader(),
+              child: Column(
+                children: const [
+                  ProfileHeader(),
 
-                    SizedBox(height: 20),
+                  SizedBox(height: 20),
 
-                    ProfileCard(),
+                  ProfileCard(),
 
-                    SizedBox(height: 24),
+                  SizedBox(height: 24),
 
-                    SettingsGrid(),
+                  SettingsGrid(),
 
-                    SizedBox(height: 24),
+                  SizedBox(height: 24),
 
-                    ButtonProfile(),
+                  ButtonProfile(),
 
-                    SizedBox(height: 20),
-                  ],
-                ),
+                  SizedBox(height: 20),
+                ],
               ),
             ),
           ),

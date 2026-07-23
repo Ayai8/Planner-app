@@ -29,13 +29,11 @@ class _PlannerPageState extends State<PlannerPage> {
       body: Stack(
         children: [
           SafeArea(
-            child: Padding(
-              // <-- CHANGED: Extra bottom padding so BottomNav doesn't cover content
+            child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 120),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                     PlannerHeader(),
 
                     const SizedBox(height: 25),
@@ -119,7 +117,6 @@ const PlannerNavigation(),
                   ],
                 ),
               ),
-            ),
           ),
 
           // <-- ADDED: Floating Bottom Navigation
